@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Anywhere</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Weather Anywhere</h1>
+        <p>Powered by the free Open-Meteo API</p>
+      </header>
+
+      <form id="city-form">
+        <label for="city-input" class="sr-only">City name</label>
+        <input
+          id="city-input"
+          name="city"
+          type="text"
+          placeholder="Enter a city (e.g. London)"
+          required
+          autocomplete="off"
+        />
+        <button type="submit">Get weather</button>
+      </form>
+
+      <section id="status" aria-live="polite"></section>
+
+      <section id="weather-card" class="hidden">
+        <h2 id="city-name"></h2>
+        <p id="weather-description"></p>
+        <dl>
+          <div>
+            <dt>Temperature</dt>
+            <dd id="temperature"></dd>
+          </div>
+          <div>
+            <dt>Wind</dt>
+            <dd id="wind"></dd>
+          </div>
+          <div>
+            <dt>Last updated</dt>
+            <dd id="updated"></dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <template id="error-template">
+      <div class="error"></div>
+    </template>
+
+    <script src="script.js" type="module"></script>
+  </body>
+</html>
+
